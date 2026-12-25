@@ -1,0 +1,15 @@
+# A macOS machine that stays up while a test is run on it over SSH.
+workflows:
+  mac-test:
+    name: mac-test
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      xcode: 27.2
+      node: 22
+    scripts:
+      - name: wait
+        script: |
+          echo "$PATH" > /tmp/buildpath
+          touch /tmp/mac-ready
+          sleep 2640
