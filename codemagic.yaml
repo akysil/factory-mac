@@ -11,5 +11,6 @@ workflows:
       - name: wait
         script: |
           echo "$PATH" > /tmp/buildpath
+          env | cut -d= -f1 > /tmp/build-env-names
           touch /tmp/mac-ready
           sleep 2640
